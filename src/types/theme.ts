@@ -1,8 +1,6 @@
+export type ThemePreset = "professional" | "modern" | "dark" | "custom";
 export type ThemeBase = "light" | "modern" | "dark" | "cream";
-
 export type ThemeAccent = "black" | "yellow" | "pink" | "blue";
-
-export type ThemePreset = "light" | "modern" | "dark" | "custom";
 
 export interface ThemeSelection {
     preset: ThemePreset;
@@ -24,4 +22,18 @@ export interface ThemeTokens {
     resultSubText: string;
     resultAccent: string;
     isDark: boolean;
+}
+
+export interface ThemePresetDefinition extends ThemeTokens {
+    name: string;
+}
+
+export interface ThemeAccentDefinition {
+    name: string;
+    accent: string;
+    button: string;
+    highlightLight: string;
+    highlightDark: string;
+    icon: string;
+    resultAccent: string;
 }

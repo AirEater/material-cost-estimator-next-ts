@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 function readLocalStorageValue<T>(key: string, fallback: T): T {
     if (typeof window === "undefined") return fallback;
@@ -15,10 +15,15 @@ function readLocalStorageValue<T>(key: string, fallback: T): T {
 
 export function useLocalStorage<T>(key: string, initialValue: T) {
     const [value, setValue] = useState<T>(() => readLocalStorageValue(key, initialValue));
+    const skipNextPersistRef = useRef(false);
 
     // Write to localStorage when value changes
     useEffect(() => {
         if (typeof window === "undefined") return;
+        if (skipNextPersistRef.current) {
+            skipNextPersistRef.current = false;
+            return;
+        }
 
         try {
             window.localStorage.setItem(key, JSON.stringify(value));
@@ -31,6 +36,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
     const remove = useCallback(() => {
         if (typeof window === "undefined") return;
         window.localStorage.removeItem(key);
+        skipNextPersistRef.current = true;
         setValue(initialValue);
     }, [key, initialValue]);
 
